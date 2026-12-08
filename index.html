@@ -1017,7 +1017,7 @@ const CROSS=[{k:'road',name:'도로횡단',cls:'road',c:'var(--road)'},{k:'river
    · 지형 높이는 표고 타일(약 15~30m 간격)에서 읽음 · 위성 사진은 지형 위에 입힘 · 받아 온 자료는 선로별로 기억 */
 const REAL={};   // lineId → {key, dem, sat, st}
 // v20.5: 브이월드(국토부) 항공사진 — 우리나라는 이음매 없이 선명함. 안 되면 Esri로 자동 전환
-const VWORLD_KEY='';   // 브이월드 인증키 (없으면 Esri 위성사진)
+const VWORLD_KEY='12075F25-AE17-4F45-A1D4-D03DD96C567A';   // 브이월드 인증키 (없으면 Esri 위성사진)
 const SAT_SRC=()=>[
   ...(VWORLD_KEY?[{name:'브이월드 항공사진',vw:true,zMax:19,url:(z,x,y)=>`https://api.vworld.kr/req/wmts/1.0.0/${VWORLD_KEY}/Satellite/${z}/${y}/${x}.jpeg`}]:[]),
   {name:'Esri 위성',zMax:18,url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`}];
